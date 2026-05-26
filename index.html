@@ -1,0 +1,811 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>AI + Full Stack Vibe Coding Presentation</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap"
+        rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Poppins', sans-serif;
+        }
+
+        body {
+            overflow: hidden;
+            background: #050816;
+            color: white;
+        }
+
+        .slides {
+            width: 100%;
+            height: 100vh;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            inset: 0;
+            padding: 70px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            opacity: 0;
+            transform: translateX(100%);
+            transition: all 0.8s ease;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: translateX(0);
+            z-index: 2;
+        }
+
+        .slide.prev {
+            transform: translateX(-100%);
+        }
+
+        .bg-grid {
+            position: absolute;
+            inset: 0;
+            background-image:
+                linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+            z-index: 0;
+        }
+
+        .glow1,
+        .glow2 {
+            position: absolute;
+            border-radius: 50%;
+            filter: blur(120px);
+            opacity: 0.4;
+        }
+
+        .glow1 {
+            width: 450px;
+            height: 450px;
+            background: #00c2ff;
+            top: -120px;
+            left: -120px;
+        }
+
+        .glow2 {
+            width: 400px;
+            height: 400px;
+            background: #8b5cf6;
+            bottom: -120px;
+            right: -120px;
+        }
+
+        .container {
+            max-width: 1300px;
+            width: 100%;
+            position: relative;
+            z-index: 2;
+            animation: fadeUp 1s ease;
+        }
+
+        @keyframes fadeUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        h1 {
+            font-size: 4.8rem;
+            line-height: 1.1;
+            margin-bottom: 20px;
+            background: linear-gradient(to right, #6ee7ff, #8b5cf6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        h2 {
+            font-size: 3rem;
+            margin-bottom: 30px;
+            color: #6ee7ff;
+        }
+
+        h3 {
+            margin-bottom: 12px;
+            font-size: 1.3rem;
+        }
+
+        p {
+            color: #cbd5e1;
+            line-height: 1.8;
+            font-size: 1.08rem;
+        }
+
+        .subtitle {
+            max-width: 900px;
+            font-size: 1.3rem;
+        }
+
+        .center {
+            text-align: center;
+        }
+
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(270px, 1fr));
+            gap: 25px;
+            margin-top: 40px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            backdrop-filter: blur(12px);
+            border-radius: 24px;
+            padding: 28px;
+            transition: 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-10px);
+            border-color: #6ee7ff;
+        }
+
+        .pill-container {
+            margin-top: 40px;
+        }
+
+        .pill {
+            display: inline-block;
+            padding: 12px 22px;
+            border-radius: 40px;
+            margin: 10px;
+            background: rgba(110, 231, 255, 0.08);
+            border: 1px solid rgba(110, 231, 255, 0.2);
+            color: #6ee7ff;
+        }
+
+        ul {
+            margin-top: 20px;
+            padding-left: 25px;
+        }
+
+        li {
+            margin-bottom: 14px;
+            color: #d1d5db;
+            line-height: 1.8;
+        }
+
+        .table-wrap {
+            margin-top: 30px;
+
+            /* Makes table scrollable */
+            overflow: auto;
+
+            /* Fixed height inside slide */
+            max-height: 65vh;
+
+            /* Smooth scrolling */
+            scroll-behavior: smooth;
+
+            /* Optional glass effect */
+            border-radius: 20px;
+
+            /* Prevent content overflow */
+            width: 100%;
+        }
+
+        .table-wrap::-webkit-scrollbar {
+            width: 10px;
+            height: 10px;
+        }
+
+        .table-wrap::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 20px;
+        }
+
+        .table-wrap::-webkit-scrollbar-thumb {
+            background: rgba(110, 231, 255, 0.4);
+            border-radius: 20px;
+        }
+
+        .table-wrap::-webkit-scrollbar-thumb:hover {
+            background: rgba(110, 231, 255, 0.7);
+        }
+
+        table {
+            min-width: 1200px;
+            border-collapse: collapse;
+            background: rgba(255, 255, 255, 0.04);
+            border-radius: 20px;
+            overflow: hidden;
+        }
+
+        thead th {
+            position: sticky;
+            top: 0;
+            z-index: 5;
+            backdrop-filter: blur(10px);
+        }
+
+        th {
+            background: rgba(110, 231, 255, 0.12);
+            color: #6ee7ff;
+            padding: 18px;
+            text-align: left;
+        }
+
+        td {
+            padding: 18px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+            color: #cbd5e1;
+            line-height: 1.7;
+            vertical-align: top;
+        }
+
+        .nav-buttons {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 100;
+            display: flex;
+            gap: 15px;
+        }
+
+        .nav-btn {
+            padding: 14px 24px;
+            border-radius: 14px;
+            border: none;
+            cursor: pointer;
+            background: linear-gradient(135deg, #06b6d4, #8b5cf6);
+            color: white;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: 0.3s ease;
+        }
+
+        .nav-btn:hover {
+            transform: scale(1.05);
+        }
+
+        .external-links {
+            margin-top: 50px;
+            display: flex;
+            gap: 20px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .link-btn {
+            text-decoration: none;
+            padding: 16px 28px;
+            border-radius: 18px;
+            background: rgba(255, 255, 255, 0.06);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            color: #6ee7ff;
+            transition: 0.3s ease;
+            font-weight: 600;
+        }
+
+        .link-btn:hover {
+            transform: translateY(-5px);
+            border-color: #6ee7ff;
+        }
+
+        .slide-number {
+            position: absolute;
+            bottom: 25px;
+            left: 40px;
+            color: rgba(255, 255, 255, 0.15);
+            font-size: 5rem;
+            font-weight: 800;
+        }
+
+        @media(max-width:768px) {
+            .slide {
+                padding: 40px 24px;
+            }
+
+            h1 {
+                font-size: 3rem;
+            }
+
+            h2 {
+                font-size: 2rem;
+            }
+
+            .subtitle {
+                font-size: 1rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="slides">
+
+        <!-- Slide 1 -->
+
+        <section class="slide active">
+            <div class="bg-grid"></div>
+            <div class="glow1"></div>
+            <div class="glow2"></div>
+
+            <div class="container center">
+                <h1>AI + Full Stack Development Using Vibe Coding</h1>
+
+                <p class="subtitle">
+                    A modern project-first curriculum that transforms beginners into
+                    AI-assisted builders capable of creating real-world applications.
+                </p>
+
+                <div class="pill-container">
+                    <span class="pill">GenAI Foundations</span>
+                    <span class="pill">Prompt Engineering</span>
+                    <span class="pill">React + Node.js</span>
+                    <span class="pill">AI-Assisted Development</span>
+                </div>
+            </div>
+
+            <div class="slide-number">01</div>
+        </section>
+
+        <!-- Slide 2 -->
+
+        <section class="slide">
+            <div class="bg-grid"></div>
+            <div class="glow1"></div>
+
+            <div class="container">
+                <h2>Why This Curriculum Matters</h2>
+
+                <div class="grid">
+
+                    <div class="card">
+                        <h3>⚡ Faster Learning</h3>
+                        <p>Students build projects from Day 1 instead of waiting months.</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>🤖 AI Is The Future</h3>
+                        <p>Modern developers already use AI daily for coding & debugging.</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>🚀 High Engagement</h3>
+                        <p>Visible outputs & modern UI keep students motivated continuously.</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>💡 Builder Mindset</h3>
+                        <p>Students learn product thinking instead of memorizing syntax only.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="slide-number">02</div>
+        </section>
+
+        <!-- Slide 3 -->
+
+        <section class="slide">
+            <div class="bg-grid"></div>
+            <div class="glow2"></div>
+
+            <div class="container">
+                <h2>Program Structure</h2>
+
+                <div class="grid">
+
+                    <div class="card">
+                        <h3>Phase 1 — Beginner GenAI Foundations</h3>
+                        <p>
+                            Students learn AI literacy, prompting,
+                            hallucinations, AI safety, custom assistants & RAG workflows.
+                        </p>
+                    </div>
+
+                    <div class="card">
+                        <h3>Phase 2 — Full Stack Development</h3>
+                        <p>
+                            Students learn HTML, CSS, JavaScript,
+                            React, Node.js, APIs, MongoDB & deployment.
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="slide-number">03</div>
+        </section>
+
+        <!-- Slide 4 -->
+
+        <section class="slide">
+            <div class="bg-grid"></div>
+            <div class="glow1"></div>
+
+            <div class="container">
+                <h2>Complete Curriculum Roadmap</h2>
+
+                <div class="table-wrap">
+
+                    <table>
+
+                        <thead>
+                            <tr>
+                                <th>Class</th>
+                                <th>Module</th>
+                                <th>Class Title</th>
+                                <th>Content / Agenda</th>
+                                <th>Key Learning Outcomes</th>
+                            </tr>
+                        </thead>
+
+                        <tbody>
+
+                            <tr>
+                                <td>1</td>
+                                <td>GenAI Foundations</td>
+                                <td>AI World & Modern Developer Mindset</td>
+                                <td>
+                                    AI, GenAI, LLMs, Vibe Coding, prompt basics,
+                                    tool setup, AI-assisted workflows.
+                                    <br />
+                                    Hands On - AI Prompt Playground, AI Idea Generator
+                                </td>
+                                <td>
+                                    Understand how AI assists developers,
+                                    learn prompt fundamentals,
+                                    gain confidence using AI tools
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>2</td>
+                                <td>Prompt Engineering</td>
+                                <td>Prompting Basics for Builders</td>
+                                <td>
+                                    RCTFC framework, iterative prompting,
+                                    prompt debugging, hallucinations,
+                                    structured prompts for coding.
+                                    <br />
+                                    Hands On - AI Resume Reviewer exercises
+                                </td>
+                                <td>
+                                    Learn structured prompting,
+                                    improve AI-generated outputs,
+                                    develop AI reviewer mindset
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>3</td>
+                                <td>AI Workflow Foundations</td>
+                                <td>AI Assistants & Grounded AI</td>
+                                <td>
+                                    Gemini Gems, Claude Projects,
+                                    NotebookLM, grounded AI,
+                                    RAG basics.
+                                    <br />
+                                    Hands On - AI Knowledge Bot
+                                </td>
+                                <td>
+                                    Build reusable AI workflows,
+                                    understand grounded AI systems
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>4</td>
+                                <td>Web Foundations</td>
+                                <td>Understanding Websites with HTML</td>
+                                <td>
+                                    HTML basics, layouts, forms,
+                                    DevTools, AI-assisted HTML generation.
+                                    <br />
+                                    Hands On - Profile Website, Product Showcase Page
+                                </td>
+                                <td>
+                                    Understand webpage structure,
+                                    build simple websites confidently
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>5</td>
+                                <td>Styling Modern Websites</td>
+                                <td>CSS & Responsive Design</td>
+                                <td>
+                                    CSS basics, Flexbox, Grid,
+                                    responsive design, Tailwind CSS,
+                                    animations & transitions.
+                                    <br />
+                                    Hands On - Startup Landing Page
+                                </td>
+                                <td>
+                                    Build responsive modern websites,
+                                    understand UI/UX fundamentals
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>6</td>
+                                <td>JavaScript Foundations</td>
+                                <td>Making Websites Interactive</td>
+                                <td>
+                                    Variables, functions, DOM,
+                                    events, forms, debugging.
+                                    <br />
+                                    Hands On - Quiz App, Meme Generator,
+                                    Theme Switcher
+                                </td>
+                                <td>
+                                    Build interactive applications,
+                                    understand JavaScript fundamentals
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>7</td>
+                                <td>APIs & Real Data</td>
+                                <td>Working with APIs & JSON</td>
+                                <td>
+                                    APIs, Fetch API, JSON,
+                                    async/await, error handling.
+                                    <br />
+                                    Hands On - Weather Dashboard,
+                                    Movie Search App
+                                </td>
+                                <td>
+                                    Work with real-world APIs,
+                                    understand async workflows
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>8</td>
+                                <td>React Foundations</td>
+                                <td>React Without the Confusing Stuff</td>
+                                <td>
+                                    Components, JSX, props,
+                                    state, forms, React DevTools.
+                                    <br />
+                                    Hands On - Music Player UI,
+                                    Recipe Explorer App
+                                </td>
+                                <td>
+                                    Understand component architecture,
+                                    build scalable frontend UI
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>9</td>
+                                <td>React Application Building</td>
+                                <td>Building Modern React Interfaces</td>
+                                <td>
+                                    Dynamic UI, state management,
+                                    responsive layouts.
+                                    <br />
+                                    Hands On - Netflix-Inspired UI,
+                                    SaaS Dashboard
+                                </td>
+                                <td>
+                                    Build production-style frontend interfaces
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>10</td>
+                                <td>Backend Foundations</td>
+                                <td>Understanding Servers & APIs</td>
+                                <td>
+                                    Node.js, Express, APIs,
+                                    CRUD, middleware,
+                                    API testing.
+                                    <br />
+                                    Hands On - Book Review API,
+                                    Event Registration Backend
+                                </td>
+                                <td>
+                                    Understand backend fundamentals,
+                                    build APIs confidently
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>11</td>
+                                <td>Databases & Authentication</td>
+                                <td>Real Data & User Systems</td>
+                                <td>
+                                    MongoDB, JWT authentication,
+                                    environment variables.
+                                    <br />
+                                    Hands On - Creator Community Backend,
+                                    AI Prompt Storage System
+                                </td>
+                                <td>
+                                    Understand databases,
+                                    authentication & secure systems
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>12</td>
+                                <td>Full Stack Integration</td>
+                                <td>Connecting Frontend & Backend</td>
+                                <td>
+                                    API integration, forms,
+                                    deployment basics.
+                                    <br />
+                                    Hands On - Smart Event Booking App,
+                                    AI Journal Platform
+                                </td>
+                                <td>
+                                    Build complete full stack applications
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>13</td>
+                                <td>Production-Style Development</td>
+                                <td>Real Vibe Coding Workflow</td>
+                                <td>
+                                    Product thinking, architecture,
+                                    reading AI-generated code,
+                                    refactoring, deployment.
+                                    <br />
+                                    Hands On - Productivity SaaS Prototype
+                                </td>
+                                <td>
+                                    Learn modern AI-assisted workflows,
+                                    debugging & scalable architecture
+                                </td>
+                            </tr>
+
+                            <tr>
+                                <td>14</td>
+                                <td>Capstone Project</td>
+                                <td>Build & Launch Your Own Product</td>
+                                <td>
+                                    Independent project building,
+                                    AI-assisted workflows.
+                                    <br />
+                                    Hands On - Startup Idea Validator SaaS,
+                                    AI Mock Interview Platform
+                                </td>
+                                <td>
+                                    Build & deploy independent products confidently
+                                </td>
+                            </tr>
+
+                        </tbody>
+
+                    </table>
+                </div>
+            </div>
+
+            <div class="slide-number">04</div>
+        </section>
+
+        <!-- Slide 5 -->
+
+        <section class="slide">
+            <div class="bg-grid"></div>
+            <div class="glow2"></div>
+
+            <div class="container">
+                <h2>AI Reviewer Mindset</h2>
+
+                <div class="grid">
+
+                    <div class="card">
+                        <h3>❌ AI Is Not Always Correct</h3>
+                        <p>Students learn that generated code must always be verified.</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>🐞 Debugging Matters</h3>
+                        <p>Students learn debugging workflows & error-solving mindset.</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>🏗 Architecture Matters</h3>
+                        <p>Students learn scalable structure & clean project organization.</p>
+                    </div>
+
+                    <div class="card">
+                        <h3>🤝 Collaborate With AI</h3>
+                        <p>The goal is to work WITH AI — not blindly trust AI.</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <div class="slide-number">05</div>
+        </section>
+
+        <!-- Slide 6 -->
+
+        <section class="slide">
+            <div class="bg-grid"></div>
+            <div class="glow1"></div>
+
+            <div class="container center">
+                <h1>Build. Debug. Ship.</h1>
+
+                <p class="subtitle">
+                    This curriculum creates builders capable of turning ideas into
+                    working products using modern AI-assisted workflows.
+                </p>
+
+                <div class="external-links">
+                    <a href="curriculum.html" class="link-btn">📘 Open Curriculum Page</a>
+                    <a href="projects.html" class="link-btn">🚀 Open Projects Showcase</a>
+                </div>
+            </div>
+
+            <div class="slide-number">06</div>
+        </section>
+
+    </div>
+
+    <!-- Navigation -->
+
+    <div class="nav-buttons">
+        <button class="nav-btn" onclick="prevSlide()">⬅ Previous</button>
+        <button class="nav-btn" onclick="nextSlide()">Next ➜</button>
+    </div>
+
+    <script>
+        const slides = document.querySelectorAll('.slide');
+        let current = 0;
+
+        function showSlide(index) {
+            slides.forEach((slide, i) => {
+                slide.classList.remove('active', 'prev');
+
+                if (i === index) {
+                    slide.classList.add('active');
+                }
+
+                else if (i < index) {
+                    slide.classList.add('prev');
+                }
+            });
+        }
+
+        function nextSlide() {
+            current = (current + 1) % slides.length;
+            showSlide(current);
+        }
+
+        function prevSlide() {
+            current = (current - 1 + slides.length) % slides.length;
+            showSlide(current);
+        }
+
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight') nextSlide();
+            if (e.key === 'ArrowLeft') prevSlide();
+        });
+    </script>
+
+</body>
+
+</html>
